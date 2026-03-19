@@ -1,0 +1,175 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black Gold Community | Academy</title>
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark: #0b0b0b;
+            --card: #151515;
+            --text: #f0f0f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background-color: var(--dark);
+            color: var(--text);
+            margin: 0;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            background: #000;
+            border-bottom: 2px solid var(--gold);
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .gold-text { color: var(--gold); text-transform: uppercase; }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            padding: 20px;
+            background: #111;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .btn-nav {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .btn-nav:hover, .btn-nav.active {
+            background: var(--gold);
+            color: #000;
+        }
+
+        .content-section {
+            display: none; /* Esconde todas as seções por padrão */
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 30px;
+            background: var(--card);
+            border-radius: 10px;
+            line-height: 1.8;
+            animation: fadeIn 0.5s;
+        }
+
+        .content-section.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 { border-left: 5px solid var(--gold); padding-left: 15px; color: var(--gold); }
+        
+        .step { background: #222; padding: 15px; border-radius: 5px; margin-bottom: 10px; border-left: 3px solid #444; }
+
+        .discord-footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            background: #000;
+        }
+
+        .btn-discord {
+            background: #5865F2;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1 class="gold-text">Black Gold Academy</h1>
+    <p>Escolha sua trilha e comece a desenvolver agora.</p>
+</header>
+
+<div class="nav-buttons">
+    <button class="btn-nav active" onclick="openTab('inicio')">Início</button>
+    <button class="btn-nav" onclick="openTab('jogos2d')">Criar Jogo 2D</button>
+    <button class="btn-nav" onclick="openTab('jogos3d')">Criar Jogo 3D</button>
+    <button class="btn-nav" onclick="openTab('sites')">Criar Sites</button>
+    <button class="btn-nav" onclick="openTab('apps')">Criar Apps</button>
+</div>
+
+<div id="inicio" class="content-section active">
+    <h2>Bem-vindo à Comunidade</h2>
+    <p>Clique nos botões acima para acessar o passo a passo de cada tecnologia. Nosso conteúdo é focado em quem tem PC fraco e quer resultados reais.</p>
+</div>
+
+<div id="jogos2d" class="content-section">
+    <h2>Passo a Passo: Jogo 2D</h2>
+    <div class="step"><strong>1. Engine:</strong> Recomendamos o <strong>Construct 3</strong> ou <strong>Godot</strong> por serem leves.</div>
+    <div class="step"><strong>2. Sprites:</strong> Crie seus personagens no Piskel ou Aseprite (Pixel Art).</div>
+    <div class="step"><strong>3. Lógica:</strong> Comece com movimentação simples (Cima, Baixo, Esquerda, Direita).</div>
+    <p>Dica: No nosso Discord te damos ajuda sobre tudo!!</p>
+</div>
+
+<div id="jogos3d" class="content-section">
+    <h2>Passo a Passo: Jogo 3D</h2>
+    <div class="step"><strong>1. Engine:</strong> Use a <strong>Unity</strong> (versão 2019 para PC fraco) ou <strong>Godot 4</strong>.</div>
+    <div class="step"><strong>2. Modelagem:</strong> Aprenda o básico de Blender (Cubo, Escala e Extrusão).</div>
+    <div class="step"><strong>3. Programação:</strong> Foque em C# ou GDScript para dar vida aos objetos.</div>
+</div>
+
+<div id="sites" class="content-section">
+    <h2>Passo a Passo: Web Design</h2>
+    <div class="step"><strong>1. Estrutura:</strong> Use o HTML para criar os textos e botões.</div>
+    <div class="step"><strong>2. Estilo:</strong> Use o CSS para dar cores (como esse Dourado que usamos!).</div>
+    <div class="step"><strong>3. Hospedagem:</strong> Use o GitHub Pages para colocar seu site no ar de graça.</div>
+</div>
+
+<div id="apps" class="content-section">
+    <h2>Passo a Passo: Aplicativos</h2>
+    <div class="step"><strong>1. Ferramenta:</strong> Recomendamos o <strong>Python</strong> com a biblioteca <strong>Kivy</strong> ou <strong>Flet</strong>.</div>
+    <div class="step"><strong>2. Interface:</strong> Desenhe onde cada botão vai ficar antes de programar.</div>
+    <div class="step"><strong>3. Build:</strong> Transforme seu código em .exe ou .apk.</div>
+</div>
+
+<div class="discord-footer">
+    <h3>Dúvidas sobre os tutoriais?</h3>
+    <br>
+    <a href="https://discord.gg/vzybpn8Dp8" class="btn-discord" target="_blank">Entrar no Discord para Suporte</a>
+</div>
+
+<script>
+    function openTab(tabName) {
+        // Esconde todas as seções
+        var sections = document.getElementsByClassName("content-section");
+        for (var i = 0; i < sections.length; i++) {
+            sections[i].classList.remove("active");
+        }
+        
+        // Remove a classe active de todos os botões
+        var buttons = document.getElementsByClassName("btn-nav");
+        for (var i = 0; i < buttons.length; i++) {
+            buttons[i].classList.remove("active");
+        }
+
+        // Mostra a seção atual e marca o botão
+        document.getElementById(tabName).classList.add("active");
+        event.currentTarget.classList.add("active");
+    }
+</script>
+
+</body>
+</html>
